@@ -19,10 +19,14 @@
     initTheme,
   } from './lib'
   import { onMount } from 'svelte'
+  import Checkbox from './lib/ui/Checkbox.svelte'
+  import Radio from './lib/ui/Radio.svelte'
+  import Badge from './lib/ui/Badge.svelte'
 
   type Variant = 'primary' | 'secondary' | 'success' | 'danger' | 'warn' | 'info'
   type Placement = 'top' | 'right' | 'bottom' | 'left' | 'bottom-start' | 'bottom-end'
-  type ToastPosition = 'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
+  type ToastPosition =
+    'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'
 
   let buttonRef = $state<HTMLButtonElement | null>(null)
   let dropdownOpen = $state(false)
@@ -42,6 +46,7 @@
   let inputValue = $state('')
   let textareaValue = $state('')
   let switchValue = $state(false)
+  let radioGroup = $state('medium')
 
   const variants: Variant[] = ['primary', 'secondary', 'success', 'danger', 'warn', 'info']
   const placements: Placement[] = ['bottom', 'top', 'left', 'right', 'bottom-start', 'bottom-end']
@@ -89,17 +94,17 @@
 </Navbar>
 
 <DropdownMenu
-    bind:open={menuOpen}
-    anchor={menuAnchor}
-    placement="bottom-end"
-    label="Main menu"
-    onClose={() => (menuOpen = false)}
-    floatingOptions={{shiftCrossAxis: false}}
-  >
-    <button role="menuitem">Profile</button>
-    <button role="menuitem">Settings</button>
-    <button role="menuitem">Sign out</button>
-  </DropdownMenu>
+  bind:open={menuOpen}
+  anchor={menuAnchor}
+  placement="bottom-end"
+  label="Main menu"
+  onClose={() => (menuOpen = false)}
+  floatingOptions={{ shiftCrossAxis: false }}
+>
+  <button role="menuitem">Profile</button>
+  <button role="menuitem">Settings</button>
+  <button role="menuitem">Sign out</button>
+</DropdownMenu>
 
 <main class="page">
   <header class="page-header">
@@ -169,16 +174,34 @@
     <div class="row">
       <Button>
         {#snippet icon()}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M5 12h14M12 5v14"/>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M12 5v14" />
           </svg>
         {/snippet}
         Add item
       </Button>
       <Button variant="outline" color="danger">
         {#snippet icon()}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"
+            />
           </svg>
         {/snippet}
         Delete
@@ -190,7 +213,11 @@
     <h2>Input</h2>
     <div class="grid-2">
       <Input label="Default" placeholder="Type something..." bind:value={inputValue} />
-      <Input label="With helper" placeholder="email@example.com" helperText="We'll never share your email." />
+      <Input
+        label="With helper"
+        placeholder="email@example.com"
+        helperText="We'll never share your email."
+      />
       <Input label="With error" placeholder="..." error="This field is required." />
       <Input label="Disabled" placeholder="..." disabled value="Can't edit this" />
       <Input type="file" label="File input" />
@@ -247,6 +274,50 @@
       <Switch label="On" checked />
       <Switch label="Disabled off" disabled />
       <Switch label="Disabled on" checked disabled />
+    </div>
+  </section>
+
+  <section>
+    <h2>Checkbox</h2>
+
+    <h3>Sizes</h3>
+    <div class="row row-center">
+      <Checkbox size="sm" label="Small" />
+      <Checkbox size="md" label="Medium" />
+      <Checkbox size="lg" label="Large" />
+    </div>
+
+    <h3>States</h3>
+    <div class="row row-center">
+      <Checkbox label="Unchecked" />
+      <Checkbox label="Checked" checked />
+      <Checkbox label="Indeterminate" indeterminate />
+      <Checkbox label="Disabled unchecked" disabled />
+      <Checkbox label="Disabled checked" checked disabled />
+    </div>
+  </section>
+
+  <section>
+    <h2>Radio</h2>
+
+    <h3>Sizes</h3>
+    <div class="row row-center">
+      <Radio bind:group={radioGroup} value="small" size="sm" label="Small" />
+      <Radio bind:group={radioGroup} value="medium" size="md" label="Medium" />
+      <Radio bind:group={radioGroup} value="large" size="lg" label="Large" />
+    </div>
+
+    <h3>States</h3>
+    <div class="row row-center">
+      <Radio bind:group={radioGroup} value="unchecked" label="Unchecked" />
+      <Radio bind:group={radioGroup} value="checked" label="Checked" />
+      <Radio
+        bind:group={radioGroup}
+        value="disabled-unchecked"
+        disabled
+        label="Disabled unchecked"
+      />
+      <Radio bind:group={radioGroup} value="disabled-checked" disabled label="Disabled checked" />
     </div>
   </section>
 
@@ -315,15 +386,35 @@
     <DropdownMenu bind:open={dropdownMenuOpen} anchor={menuRef} label="Actions">
       <DropdownMenuItem onclick={() => (dropdownMenuOpen = false)}>Profile</DropdownMenuItem>
       <DropdownMenuItem onclick={() => (dropdownMenuOpen = false)}>Settings</DropdownMenuItem>
-      <DropdownMenuItem destructive onclick={() => (dropdownMenuOpen = false)}>Sign out</DropdownMenuItem>
+      <DropdownMenuItem destructive onclick={() => (dropdownMenuOpen = false)}
+        >Sign out</DropdownMenuItem
+      >
     </DropdownMenu>
+  </section>
+
+  <section>
+    <h2>Badge</h2>
+    <div class="row row-center">
+      <Badge>Default</Badge>
+      {#each variants as variant (variant)}
+        <Badge {variant}>{variant}</Badge>
+      {/each}
+      <Badge dot />
+      <Badge dot variant="success" />
+      <Badge dot variant="danger" />
+    </div>
   </section>
 
   <section>
     <h2>Modal</h2>
     <div class="row">
       {#each ['sm', 'md', 'lg'] as s (s)}
-        <Button onclick={() => { modalSize = s as 'sm' | 'md' | 'lg'; modalOpen = true }}>
+        <Button
+          onclick={() => {
+            modalSize = s as 'sm' | 'md' | 'lg'
+            modalOpen = true
+          }}
+        >
           Open {s}
         </Button>
       {/each}
@@ -331,7 +422,9 @@
 
     <Modal bind:open={modalOpen} title="Example Modal" size={modalSize}>
       <p>This is the modal body content.</p>
-      <p>Press Escape or click the backdrop to close. Tab should cycle through focusable elements.</p>
+      <p>
+        Press Escape or click the backdrop to close. Tab should cycle through focusable elements.
+      </p>
       <div class="modal-actions">
         <Button variant="ghost" onclick={() => (modalOpen = false)}>Cancel</Button>
         <Button onclick={() => (modalOpen = false)}>Confirm</Button>
@@ -359,7 +452,11 @@
       </Button>
       <Button
         variant="outline"
-        onclick={() => toast.show({ message: 'Long message', description: 'And a description underneath for extra context.' })}
+        onclick={() =>
+          toast.show({
+            message: 'Long message',
+            description: 'And a description underneath for extra context.',
+          })}
       >
         Message + description
       </Button>
