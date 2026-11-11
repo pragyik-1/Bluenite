@@ -1,0 +1,107 @@
+.checkbox-container {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-container.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.checkbox-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.checkbox-box {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--checkbox-s);
+  height: var(--checkbox-s);
+  background-color: var(--input);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--checkbox-s) * 0.22);
+  color: var(--control);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.checkbox-mark {
+  width: 70%;
+  height: 70%;
+  display: block;
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.checkbox-dash {
+  position: absolute;
+  width: 55%;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.checkbox-input:checked ~ .checkbox-box {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.checkbox-input:checked ~ .checkbox-box .checkbox-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkbox-input:indeterminate ~ .checkbox-box {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.checkbox-input:indeterminate ~ .checkbox-box .checkbox-mark {
+  opacity: 0;
+}
+
+.checkbox-input:indeterminate ~ .checkbox-box .checkbox-dash {
+  opacity: 1;
+}
+
+.checkbox-input:focus-visible ~ .checkbox-box {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--primary);
+}
+
+.checkbox-label {
+  color: var(--primary-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkbox-box,
+  .checkbox-mark,
+  .checkbox-dash {
+    transition: none;
+  }
+}
