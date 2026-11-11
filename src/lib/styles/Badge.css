@@ -1,0 +1,69 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--round-sm);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  background-color: color-mix(in srgb, var(--badge-color) 15%, transparent);
+  color: var(--badge-color);
+  border: 1px solid color-mix(in srgb, var(--badge-color) 30%, transparent);
+}
+
+.badge-sm {
+  padding: 2px 6px;
+  font-size: 0.6875rem;
+}
+
+.badge-md {
+  padding: 3px 8px;
+  font-size: 0.75rem;
+}
+
+.badge-primary   { --badge-color: var(--primary); }
+.badge-secondary { --badge-color: var(--secondary); }
+.badge-success   { --badge-color: var(--success); }
+.badge-danger    { --badge-color: var(--danger); }
+.badge-warn      { --badge-color: var(--warn); }
+.badge-info      { --badge-color: var(--info); }
+.badge-neutral   { --badge-color: var(--secondary-text); }
+
+.badge-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.badge-icon :global(svg) {
+  width: 0.875em;
+  height: 0.875em;
+  display: block;
+}
+
+.badge-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge.badge-dot-mode {
+  padding: 0;
+  background: none;
+  border: none;
+  gap: var(--space-2);
+}
+
+.badge.badge-dot-mode .badge-label {
+  color: var(--primary-text);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.badge-dot-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--badge-color);
+  flex-shrink: 0;
+}

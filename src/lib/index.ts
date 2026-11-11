@@ -1,3 +1,4 @@
+export { default as Badge } from './ui/Badge.svelte'
 export { default as Button } from './ui/Button.svelte'
 export { default as Card } from './ui/Card.svelte'
 export { default as Col } from './ui/Col.svelte'
@@ -30,6 +31,7 @@ export { cn, type ClassValue, type CnOptions } from './cn'
 export { clickOutside, floatingAnchor } from './utils.svelte'
 export type { BlueniteProps } from './types'
 
+export type { BadgeProps, BadgeVariant } from './ui/Badge.svelte'
 export type { ButtonProps } from './ui/Button.svelte'
 export type { CardProps } from './ui/Card.svelte'
 export type { ColProps } from './ui/Col.svelte'
