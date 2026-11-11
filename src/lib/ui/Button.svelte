@@ -27,6 +27,7 @@
     disabled,
     class: _class,
     overrideClasses,
+    type = 'button',
     ...rest
   }: ButtonProps = $props()
 
@@ -46,6 +47,7 @@
   disabled={disabled || loading}
   aria-busy={loading}
   aria-disabled={disabled || loading ? 'true' : undefined}
+  type={type}
   {...rest}
 >
   {#if loading}
