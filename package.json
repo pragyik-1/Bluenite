@@ -1,6 +1,6 @@
 {
   "name": "@hermitk/bluenite",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "A dark-mode-first Svelte 5 UI component library. Made as a personal utility",
   "license": "MIT",
   "type": "module",
