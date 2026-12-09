@@ -1,6 +1,131 @@
 import type { ActionReturn } from 'svelte/action'
-import { computePosition, flip, shift, offset, autoUpdate, size, type Placement } from '@floating-ui/dom'
+import { tick } from 'svelte'
+import {
+  computePosition,
+  flip,
+  shift,
+  offset,
+  autoUpdate,
+  size,
+  type Placement,
+} from '@floating-ui/dom'
 import type { FloatingOptions } from './types'
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+export type DialogBehaviorOptions = {
+  onClose: () => void
+  closeOnBackdropClick?: boolean
+  closeOnInsideClick?: boolean
+}
+
+export function dialogBehavior(
+  node: HTMLDialogElement,
+  options: DialogBehaviorOptions,
+): ActionReturn<DialogBehaviorOptions> {
+  let current = options
+  let previousFocus: HTMLElement | null = null
+  let previousOverflow = ''
+  let destroyed = false
+
+  function getFocusable(): HTMLElement[] {
+    return Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
+  }
+
+  function focusFirst() {
+    const focusable = getFocusable()
+    if (focusable.length > 0) {
+      focusable[0].focus()
+    } else {
+      node.focus()
+    }
+  }
+
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      current.onClose()
+      return
+    }
+    if (event.key !== 'Tab') return
+
+    const focusable = getFocusable()
+    if (focusable.length === 0) {
+      event.preventDefault()
+      return
+    }
+
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    const active = document.activeElement
+
+    if (event.shiftKey) {
+      if (active === first || !node.contains(active)) {
+        event.preventDefault()
+        last.focus()
+      }
+    } else if (active === last || !node.contains(active)) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
+  function handleClick(event: MouseEvent) {
+    if (current.closeOnInsideClick || (event.target === node && current.closeOnBackdropClick)) {
+      current.onClose()
+    }
+  }
+
+  function handleBackdropClick(event: MouseEvent) {
+    if (event.target === backdrop && current.closeOnBackdropClick) {
+      current.onClose()
+    }
+  }
+
+  const backdrop = node.parentElement
+  previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  previousOverflow = document.body.style.overflow
+  document.body.style.overflow = 'hidden'
+
+  node.addEventListener('keydown', handleKeydown)
+  node.addEventListener('click', handleClick)
+  backdrop?.addEventListener('click', handleBackdropClick)
+
+  if (node.isConnected && !node.open) {
+    if (typeof node.showModal === 'function') {
+      node.showModal()
+    } else {
+      node.setAttribute('open', '')
+    }
+  }
+  tick().then(() => {
+    if (!destroyed) focusFirst()
+  })
+
+  return {
+    update(next) {
+      current = next
+    },
+    destroy() {
+      destroyed = true
+      node.removeEventListener('keydown', handleKeydown)
+      node.removeEventListener('click', handleClick)
+      backdrop?.removeEventListener('click', handleBackdropClick)
+      if (node.open) {
+        if (typeof node.close === 'function') {
+          node.close()
+        } else {
+          node.removeAttribute('open')
+        }
+      }
+      document.body.style.overflow = previousOverflow
+      if (previousFocus && document.contains(previousFocus)) {
+        previousFocus.focus()
+      }
+    },
+  }
+}
 
 export function clickOutside(node: HTMLElement, handler: (e?: Event) => void): ActionReturn {
   const handleClick = (event: MouseEvent): void => {

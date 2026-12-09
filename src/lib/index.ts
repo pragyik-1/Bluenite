@@ -30,7 +30,8 @@ export {
 } from './toast.svelte'
 export { theme, applyTheme, setTheme, toggleTheme, initTheme, type Theme } from './theme.svelte'
 export { cn, type ClassValue, type CnOptions } from './cn'
-export { clickOutside, floatingAnchor } from './utils.svelte'
+export { clickOutside, dialogBehavior, floatingAnchor } from './utils.svelte'
+export type { DialogBehaviorOptions } from './utils.svelte'
 export type { BlueniteProps } from './types'
 
 export type { BadgeProps, BadgeVariant } from './ui/Badge.svelte'
