@@ -3,16 +3,14 @@
   import type { HTMLButtonAttributes } from 'svelte/elements'
   import { cn } from '../cn'
   import type { BlueniteProps } from '../types'
-  import '../styles/DropdownMenuItem.css'
+  import '../styles/DropdownMenuButton.css'
 
-  export type DropdownMenuItemProps = HTMLButtonAttributes &
+  export type DropdownMenuButtonProps = HTMLButtonAttributes &
     BlueniteProps & {
       children?: Snippet
       icon?: Snippet
       destructive?: boolean
     }
-
-  export type MenuItemProps = DropdownMenuItemProps
 
   let {
     children,
@@ -23,7 +21,7 @@
     overrideClasses,
     onclick,
     ...rest
-  }: DropdownMenuItemProps = $props()
+  }: DropdownMenuButtonProps = $props()
 
   let className = $derived(
     cn(
