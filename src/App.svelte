@@ -17,6 +17,8 @@
     toggleTheme,
     theme,
     initTheme,
+    Col,
+    Drawer,
   } from './lib'
   import { onMount } from 'svelte'
   import Checkbox from './lib/ui/Checkbox.svelte'
@@ -40,6 +42,9 @@
 
   let modalOpen = $state(false)
   let modalSize = $state<'sm' | 'md' | 'lg'>('md')
+
+  let drawerOpen = $state(false)
+  let drawerSide = $state<'left' | 'right' | 'top' | 'bottom'>('right')
 
   let selectValue = $state('apple')
   let selectNameValue = $state('banana')
@@ -511,6 +516,41 @@
       <div class="box">3</div>
       <div class="box">4</div>
     </Row>
+  </section>
+
+  <section>
+    <h2>Col layout</h2>
+    <Col gap={2} align="center">
+      <div class="box">1</div>
+      <div class="box">2</div>
+      <div class="box">3</div>
+      <div class="box">4</div>
+    </Col>
+  </section>
+
+  <section>
+    <h2>Drawer</h2>
+    <div class="row">
+      {#each ['left', 'right', 'top', 'bottom'] as side (side)}
+        <Button
+          onclick={() => {
+            drawerSide = side as 'left' | 'right' | 'top' | 'bottom'
+            drawerOpen = true
+          }}
+        >
+          Open {side}
+        </Button>
+      {/each}
+    </div>
+
+    <Drawer bind:open={drawerOpen} title="Example Drawer" side={drawerSide}>
+      <p>This is the drawer body content.</p>
+      <p>Press Escape or click the backdrop to close.</p>
+      <div class="modal-actions">
+        <Button variant="ghost" onclick={() => (drawerOpen = false)}>Cancel</Button>
+        <Button onclick={() => (drawerOpen = false)}>Confirm</Button>
+      </div>
+    </Drawer>
   </section>
 </main>
 

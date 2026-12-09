@@ -19,6 +19,25 @@ function createStorage() {
   }
 }
 
+if (!Element.prototype.animate) {
+  Element.prototype.animate = function () {
+    const animation = {
+      currentTime: 0,
+      effect: null,
+      playState: 'finished' as const,
+      onfinish: null as (() => void) | null,
+      cancel() {},
+      finish() {
+        this.onfinish?.()
+      },
+    }
+
+    queueMicrotask(() => animation.onfinish?.())
+
+    return animation as unknown as Animation
+  }
+}
+
 beforeEach(() => {
   vi.stubGlobal('localStorage', createStorage())
 })
