@@ -47,7 +47,7 @@
   disabled={disabled || loading}
   aria-busy={loading}
   aria-disabled={disabled || loading ? 'true' : undefined}
-  type={type}
+  {type}
   {...rest}
 >
   {#if loading}
