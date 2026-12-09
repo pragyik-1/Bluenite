@@ -17,6 +17,7 @@
     background-color 0.2s,
     border-color 0.2s;
   padding: 7px;
+  corner-shape: squircle;
 }
 
 .textarea:focus {

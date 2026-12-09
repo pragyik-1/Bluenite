@@ -25,6 +25,7 @@
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease;
+  corner-shape: squircle;
 }
 
 .select-placeholder {

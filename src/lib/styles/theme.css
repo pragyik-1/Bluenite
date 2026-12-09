@@ -61,10 +61,10 @@ html {
   --control: rgb(255, 255, 255);
   --control-bg: rgb(45, 50, 72);
 
-  --round-sm: 0.25rem;
-  --round-md: 0.5rem;
-  --round-lg: 0.8rem;
-  --round-xl: 1.25rem;
+  --round-sm: 0.35rem;
+  --round-md: 0.8rem;
+  --round-lg: 1rem;
+  --round-xl: 1.5rem;
 
   --space-0: 0;
   --space-1: 0.25rem;

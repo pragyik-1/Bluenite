@@ -34,8 +34,9 @@
   height: var(--checkbox-s);
   background-color: var(--input);
   border: 1px solid var(--border);
-  border-radius: calc(var(--checkbox-s) * 0.22);
+  border-radius: calc(var(--checkbox-s) * 0.3);
   color: var(--control);
+  corner-shape: squircle;
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,

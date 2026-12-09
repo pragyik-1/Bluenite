@@ -8,6 +8,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--round-md);
+  corner-shape: squircle;
 
   font: inherit;
   font-weight: 500;
