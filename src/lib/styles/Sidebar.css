@@ -1,0 +1,32 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--sidebar-width, 16rem);
+  gap: var(--space-4);
+  width: var(--sidebar-width, 16rem);
+  min-height: 0;
+  padding: var(--space-4);
+  box-sizing: border-box;
+  background-color: var(--surface);
+  color: var(--primary-text);
+  overflow: hidden;
+}
+
+.sidebar-left {
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-right {
+  border-left: 1px solid var(--border);
+}
+
+.sidebar-header,
+.sidebar-footer {
+  flex-shrink: 0;
+}
+
+.sidebar-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}

@@ -19,6 +19,7 @@
     initTheme,
     Col,
     Drawer,
+    Sidebar,
   } from './lib'
   import { onMount } from 'svelte'
   import Checkbox from './lib/ui/Checkbox.svelte'
@@ -529,6 +530,18 @@
   </section>
 
   <section>
+    <h2>Sidebar</h2>
+    <div class="sidebar-demo">
+      <Sidebar label="Demo sidebar">
+        <p class="muted">Sidebar content</p>
+      </Sidebar>
+      <div class="sidebar-demo-main">
+        <p class="muted">Main content</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <h2>Drawer</h2>
     <div class="row">
       {#each ['left', 'right', 'top', 'bottom'] as side (side)}
@@ -684,6 +697,19 @@
     justify-content: flex-end;
     gap: var(--space-2);
     margin-top: var(--space-5);
+  }
+
+  .sidebar-demo {
+    display: flex;
+    height: 220px;
+    border: 1px solid var(--border);
+    border-radius: var(--round-md);
+    overflow: hidden;
+  }
+
+  .sidebar-demo-main {
+    flex: 1;
+    padding: var(--space-4);
   }
 
   .box {
