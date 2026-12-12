@@ -12,6 +12,7 @@
   border-radius: var(--round-md);
   font-family: inherit;
   font-size: 0.875rem;
+  corner-shape: squircle;
   transition:
     background-color 0.1s,
     color 0.1s;
