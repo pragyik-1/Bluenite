@@ -1,0 +1,17 @@
+.date-picker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.date-picker .input {
+  width: 100%;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .date-picker .input {
+    transition: none;
+  }
+}

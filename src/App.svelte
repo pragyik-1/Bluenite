@@ -20,6 +20,8 @@
     Col,
     Drawer,
     Sidebar,
+    Calendar,
+    DatePicker,
   } from './lib'
   import { onMount } from 'svelte'
   import Checkbox from './lib/ui/Checkbox.svelte'
@@ -46,6 +48,9 @@
 
   let drawerOpen = $state(false)
   let drawerSide = $state<'left' | 'right' | 'top' | 'bottom'>('right')
+
+  let calendarValue = $state<Date | null>(null)
+  let datePickerValue = $state<Date | null>(null)
 
   let selectValue = $state('apple')
   let selectNameValue = $state('banana')
@@ -542,6 +547,22 @@
   </section>
 
   <section>
+    <h2>Calendar</h2>
+    <div class="calendar-demo">
+      <Calendar bind:value={calendarValue} label="Example calendar" />
+    </div>
+    <p class="muted">Selected: {calendarValue ? calendarValue.toDateString() : 'none'}</p>
+  </section>
+
+  <section>
+    <h2>Date picker</h2>
+    <div class="date-picker-demo">
+      <DatePicker bind:value={datePickerValue} label="Start date" />
+    </div>
+    <p class="muted">Selected: {datePickerValue ? datePickerValue.toDateString() : 'none'}</p>
+  </section>
+
+  <section>
     <h2>Drawer</h2>
     <div class="row">
       {#each ['left', 'right', 'top', 'bottom'] as side (side)}
@@ -710,6 +731,16 @@
   .sidebar-demo-main {
     flex: 1;
     padding: var(--space-4);
+  }
+
+  .calendar-demo {
+    width: fit-content;
+    border: 1px solid var(--border);
+    border-radius: var(--round-md);
+  }
+
+  .date-picker-demo {
+    max-width: 280px;
   }
 
   .box {
