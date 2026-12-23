@@ -1,0 +1,125 @@
+.alert {
+  --alert-color: var(--info);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: color-mix(in srgb, var(--alert-color) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--alert-color) 25%, var(--border));
+  border-radius: var(--round-md);
+  corner-shape: squircle;
+  color: var(--primary-text);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.alert-primary {
+  --alert-color: var(--primary);
+}
+
+.alert-secondary {
+  --alert-color: var(--secondary);
+}
+
+.alert-success {
+  --alert-color: var(--success);
+}
+
+.alert-danger {
+  --alert-color: var(--danger);
+}
+
+.alert-warn {
+  --alert-color: var(--warn);
+}
+
+.alert-info {
+  --alert-color: var(--info);
+}
+
+.alert-icon-wrapper {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  color: var(--alert-color);
+}
+
+.alert-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.alert-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--primary-text);
+}
+
+.alert-description {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--secondary-text);
+}
+
+.alert-children {
+  min-width: 0;
+  color: var(--secondary-text);
+}
+
+.alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.alert-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: var(--space-1);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--round-sm);
+  corner-shape: squircle;
+  color: var(--secondary-text);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.alert-close:hover {
+  color: var(--primary-text);
+  background-color: var(--surface-hover);
+}
+
+.alert-close:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--alert-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-close {
+    transition: none;
+  }
+}

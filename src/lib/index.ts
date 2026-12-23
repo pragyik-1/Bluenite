@@ -1,3 +1,4 @@
+export { default as Alert } from './ui/Alert.svelte'
 export { default as Badge } from './ui/Badge.svelte'
 export { default as Button } from './ui/Button.svelte'
 export { default as Calendar } from './ui/Calendar.svelte'
@@ -42,6 +43,7 @@ export type { DialogBehaviorOptions } from './utils.svelte'
 export type { BlueniteProps } from './types'
 export type { WeekStartsOn } from './date'
 
+export type { AlertProps, AlertVariant } from './ui/Alert.svelte'
 export type { BadgeProps, BadgeVariant } from './ui/Badge.svelte'
 export type { ButtonProps } from './ui/Button.svelte'
 export type { CalendarProps } from './ui/Calendar.svelte'

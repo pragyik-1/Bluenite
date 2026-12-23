@@ -1,5 +1,6 @@
 <script lang="ts">
   import {
+    Alert,
     Row,
     Button,
     Input,
@@ -422,6 +423,48 @@
   </section>
 
   <section>
+    <h2>Alert</h2>
+
+    <h3>Variants</h3>
+    <div class="alert-stack">
+      {#each variants as variant (variant)}
+        <Alert
+          {variant}
+          title={variant[0].toUpperCase() + variant.slice(1)}
+          description="A persistent alert that stays in the layout until dismissed."
+        />
+      {/each}
+    </div>
+
+    <h3>Customizable</h3>
+    <div class="alert-stack">
+      <Alert variant="success" dismissible title="Changes saved">
+        {#snippet icon()}
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        {/snippet}
+        Your profile has been updated.
+      </Alert>
+      <Alert variant="warn" title="Your trial ends soon" dismissible>
+        {#snippet actions()}
+          <Button size="sm" variant="outline" color="warn">Upgrade</Button>
+          <Button size="sm" variant="ghost" color="warn">Remind me later</Button>
+        {/snippet}
+        Upgrade before Friday to keep premium features.
+      </Alert>
+    </div>
+  </section>
+
+  <section>
     <h2>Modal</h2>
     <div class="row">
       {#each ['sm', 'md', 'lg'] as s (s)}
@@ -752,6 +795,12 @@
     flex-direction: column;
     gap: var(--space-4);
     max-width: 320px;
+  }
+
+  .alert-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
   }
 
   .dropdown-item {
