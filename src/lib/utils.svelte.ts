@@ -192,12 +192,13 @@ export function floatingAnchor(
       placement: options.placement ?? 'bottom-start',
       strategy: options.strategy ?? 'absolute',
       middleware: buildMiddleware(),
-    }).then(({ x, y, strategy }) => {
+    }).then(({ x, y, strategy, placement }) => {
       Object.assign(node.style, {
         left: `${x}px`,
         top: `${y}px`,
         position: strategy,
       })
+      node.dataset.placement = placement
     })
   }
 

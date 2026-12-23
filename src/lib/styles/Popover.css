@@ -1,0 +1,68 @@
+.popover-trigger {
+  display: contents;
+}
+
+.popover {
+  padding: var(--space-3);
+}
+
+.dropdown.popover-tooltip {
+  --popover-tooltip-bg: var(--surface-hover);
+  min-width: 0;
+  max-width: 16rem;
+  width: max-content;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--popover-tooltip-bg);
+  border-radius: var(--round-sm);
+  color: var(--primary-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow: visible;
+  pointer-events: none;
+  corner-shape: squircle;
+}
+
+.popover-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  box-sizing: border-box;
+  background-color: var(--popover-tooltip-bg);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.dropdown.popover-tooltip[data-placement^='top'] .popover-arrow {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.dropdown.popover-tooltip[data-placement^='bottom'] .popover-arrow {
+  top: -5px;
+  bottom: auto;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.dropdown.popover-tooltip[data-placement^='left'] .popover-arrow {
+  top: 50%;
+  right: -5px;
+  bottom: auto;
+  left: auto;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.dropdown.popover-tooltip[data-placement^='right'] .popover-arrow {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: -5px;
+  transform: translateY(-50%) rotate(45deg);
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}

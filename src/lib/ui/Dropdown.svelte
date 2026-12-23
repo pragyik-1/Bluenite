@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
+  import type { Placement } from '@floating-ui/dom'
   import { floatingAnchor } from '../utils.svelte'
   import { cn } from '../cn'
   import type { BlueniteProps, FloatingOptions } from '../types'
@@ -11,8 +12,9 @@
     BlueniteProps & {
       open?: boolean
       anchor: HTMLElement | null
+      ref?: HTMLElement | null
       children?: Snippet
-      placement?: 'top' | 'right' | 'bottom' | 'left' | 'bottom-start' | 'bottom-end'
+      placement?: Placement
       onClose?: () => void
       matchAnchorWidth?: boolean
       floatingOptions?: FloatingOptions
@@ -21,6 +23,7 @@
   let {
     anchor,
     open = $bindable(false),
+    ref = $bindable(null),
     children,
     placement = 'bottom',
     onClose = () => {},
@@ -32,7 +35,6 @@
   }: DropdownProps = $props()
 
   let className = $derived(cn(_class, 'dropdown', { override: overrideClasses }))
-  let dropdownNode = $state<HTMLElement | null>(null)
 
   function close() {
     open = false
@@ -44,7 +46,7 @@
 
     const handlePointerDown = (event: PointerEvent) => {
       const path = event.composedPath()
-      const clickedInsideDropdown = dropdownNode && path.includes(dropdownNode)
+      const clickedInsideDropdown = ref && path.includes(ref)
       const clickedInsideAnchor = anchor && path.includes(anchor)
       if (!clickedInsideDropdown && !clickedInsideAnchor) {
         close()
@@ -60,7 +62,7 @@
 {#if open}
   <div
     class={className}
-    bind:this={dropdownNode}
+    bind:this={ref}
     use:floatingAnchor={{ anchorElement: anchor, placement, matchAnchorWidth, ...floatingOptions }}
     transition:fade={{ duration: 100 }}
     {...rest}

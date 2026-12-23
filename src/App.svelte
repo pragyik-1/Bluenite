@@ -22,6 +22,7 @@
     Sidebar,
     Calendar,
     DatePicker,
+    Popover,
   } from './lib'
   import { onMount } from 'svelte'
   import Checkbox from './lib/ui/Checkbox.svelte'
@@ -563,6 +564,27 @@
   </section>
 
   <section>
+    <h2>Popover &amp; Tooltip</h2>
+    <div class="row">
+      <Popover label="Popover details">
+        {#snippet trigger()}
+          <Button>Open popover</Button>
+        {/snippet}
+        <div class="popover-demo-content">
+          <p>Popover content</p>
+          <Button size="sm">Action</Button>
+        </div>
+      </Popover>
+      <Popover interaction="hover">
+        {#snippet trigger()}
+          <Button>Hover for tooltip</Button>
+        {/snippet}
+        Helpful tooltip text
+      </Popover>
+    </div>
+  </section>
+
+  <section>
     <h2>Drawer</h2>
     <div class="row">
       {#each ['left', 'right', 'top', 'bottom'] as side (side)}
@@ -694,6 +716,12 @@
     flex-direction: column;
     padding: var(--space-1);
     min-width: 180px;
+  }
+
+  .popover-demo-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
   }
 
   .dropdown-item {
