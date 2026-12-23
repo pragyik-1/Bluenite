@@ -9,6 +9,7 @@
   export type FormFieldProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> &
     BlueniteProps & {
       label?: string
+      htmlFor?: string
       for?: string
       required?: boolean
       optional?: boolean
@@ -19,7 +20,8 @@
 
   let {
     label,
-    for: htmlFor,
+    htmlFor,
+    for: forAttribute,
     required = false,
     optional = false,
     helperText,
@@ -30,8 +32,9 @@
     ...rest
   }: FormFieldProps = $props()
 
+  let resolvedFor = $derived(htmlFor ?? forAttribute)
   let generatedId = $props.id()
-  let fieldId = $derived(htmlFor ?? `form-field-${generatedId}`)
+  let fieldId = $derived(resolvedFor ?? `form-field-${generatedId}`)
   let errorId = $derived(`${fieldId}-error`)
   let helperId = $derived(`${fieldId}-helper`)
   let className = $derived(cn(_class, 'form-field', { override: overrideClasses }))
@@ -40,7 +43,7 @@
 
 <div class={className} {...rest}>
   {#if label}
-    <label class="input-label form-field-label" for={htmlFor}>
+    <label class="input-label form-field-label" for={resolvedFor}>
       {label}
       {#if required}
         <span class="form-field-required" aria-hidden="true">*</span>
