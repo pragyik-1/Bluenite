@@ -73,7 +73,7 @@
 
 .button.outline {
   background-color: transparent;
-  border-color: var(--border);
+  border-color: color-mix(in srgb, var(--btn-color) 30%, transparent);
   color: var(--btn-text);
 }
 
