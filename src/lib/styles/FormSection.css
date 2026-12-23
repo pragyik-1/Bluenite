@@ -1,0 +1,36 @@
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.form-section-title {
+  padding: 0;
+  color: var(--primary-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.form-section-description {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.form-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--form-section-gap, 1rem);
+  min-width: 0;
+}
+
+.form-section-title ~ .form-section-body,
+.form-section-description ~ .form-section-body {
+  margin-top: var(--space-2);
+}

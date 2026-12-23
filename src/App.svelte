@@ -9,6 +9,11 @@
     DropdownMenuItem,
     Select,
     Card,
+    Form,
+    FormActions,
+    FormField,
+    FormRow,
+    FormSection,
     Modal,
     Switch,
     Navbar,
@@ -462,6 +467,71 @@
         Upgrade before Friday to keep premium features.
       </Alert>
     </div>
+  </section>
+
+  <section>
+    <h2>Forms</h2>
+    <Card title="Profile" subtitle="A consistent form layout built from form primitives">
+      <Form
+        onSubmit={() =>
+          toast.show({
+            message: 'Profile submitted',
+            description: 'The form submitted without reloading the page.',
+            variant: 'success',
+          })}
+      >
+        <FormSection title="Personal details" description="Used across your account.">
+          <FormRow>
+            <FormField label="First name" htmlFor="demo-first-name" required>
+              <Input id="demo-first-name" placeholder="Jane" />
+            </FormField>
+            <FormField label="Last name" htmlFor="demo-last-name" required>
+              <Input id="demo-last-name" placeholder="Doe" />
+            </FormField>
+          </FormRow>
+
+          <FormField
+            label="Email"
+            htmlFor="demo-email"
+            required
+            helperText="We'll only use this for account notifications."
+          >
+            <Input id="demo-email" type="email" placeholder="jane@example.com" />
+          </FormField>
+
+          <FormField label="Bio" htmlFor="demo-bio" optional>
+            <Textarea id="demo-bio" placeholder="Tell us a little about yourself." />
+          </FormField>
+        </FormSection>
+
+        <FormSection title="Preferences">
+          <FormRow columns={2}>
+            <FormField label="Country" htmlFor="demo-country">
+              <Select
+                id="demo-country"
+                options={[
+                  { value: 'us', label: 'United States' },
+                  { value: 'ca', label: 'Canada' },
+                  { value: 'np', label: 'Nepal' },
+                ]}
+              />
+            </FormField>
+            <FormField
+              label="Username"
+              htmlFor="demo-username"
+              error="That username is already taken."
+            >
+              <Input id="demo-username" placeholder="janedoe" aria-invalid="true" />
+            </FormField>
+          </FormRow>
+        </FormSection>
+
+        <FormActions>
+          <Button variant="ghost" type="reset">Reset</Button>
+          <Button type="submit">Save profile</Button>
+        </FormActions>
+      </Form>
+    </Card>
   </section>
 
   <section>

@@ -1,0 +1,22 @@
+.form-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.form-field-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.form-field-required {
+  color: var(--danger);
+  line-height: 1;
+}
+
+.form-field-optional {
+  color: var(--muted-text);
+  font-size: 0.75rem;
+  font-weight: 400;
+}

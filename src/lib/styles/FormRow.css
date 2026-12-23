@@ -1,0 +1,12 @@
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(var(--form-row-columns, 2), minmax(0, 1fr));
+  gap: var(--form-row-gap, 1rem);
+  min-width: 0;
+}
+
+@media (max-width: 40rem) {
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
