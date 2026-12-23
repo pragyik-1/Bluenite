@@ -44,14 +44,12 @@
     ...offsets[side],
     duration: 280,
     easing: cubicOut,
-    opacity: 1,
   })
 
   let exitFly = $derived({
     ...offsets[side],
     duration: 200,
     easing: cubicIn,
-    opacity: 1,
   })
 </script>
 

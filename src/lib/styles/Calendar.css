@@ -31,6 +31,7 @@
   padding: 0;
   border: none;
   border-radius: var(--round-sm);
+  corner-shape: squircle;
   background-color: transparent;
   color: inherit;
   cursor: pointer;
@@ -78,6 +79,7 @@
   padding: 0;
   border: none;
   border-radius: var(--round-sm);
+  corner-shape: squircle;
   background-color: transparent;
   color: var(--primary-text);
   font: inherit;

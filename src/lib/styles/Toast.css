@@ -78,6 +78,7 @@
   background-color: transparent;
   border: none;
   border-radius: var(--round-sm);
+  corner-shape: squircle;
   color: var(--secondary-text);
   cursor: pointer;
   pointer-events: auto;
