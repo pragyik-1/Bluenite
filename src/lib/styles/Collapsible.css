@@ -1,0 +1,117 @@
+.collapsible {
+  border: 1px solid var(--border);
+  border-radius: var(--round-md);
+  background-color: var(--surface);
+  color: var(--primary-text);
+  overflow: hidden;
+  corner-shape: squircle;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.collapsible.open {
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+}
+
+.collapsible.disabled {
+  opacity: 0.55;
+}
+
+.collapsible-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background-color: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.collapsible-trigger:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+}
+
+.collapsible-trigger:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.collapsible-trigger:disabled {
+  cursor: not-allowed;
+}
+
+.collapsible-trigger-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.collapsible-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--primary-text);
+}
+
+.collapsible-description {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--secondary-text);
+}
+
+.collapsible-chevron {
+  flex-shrink: 0;
+  color: var(--secondary-text);
+  transition:
+    transform 0.2s ease,
+    color 0.15s ease;
+}
+
+.collapsible.open .collapsible-chevron {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.collapsible-content {
+  border-top: 1px solid var(--border);
+  animation: collapsible-reveal 0.18s ease-out;
+}
+
+.collapsible-inner {
+  padding: var(--space-4);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--primary-text);
+}
+
+@keyframes collapsible-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapsible,
+  .collapsible-trigger,
+  .collapsible-chevron {
+    transition: none;
+  }
+
+  .collapsible-content {
+    animation: none;
+  }
+}

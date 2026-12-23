@@ -24,6 +24,7 @@
     theme,
     initTheme,
     Col,
+    Collapsible,
     Drawer,
     Sidebar,
     Calendar,
@@ -31,6 +32,7 @@
     Popover,
     ProgressBar,
     Slider,
+    Tabs,
   } from './lib'
   import { onMount } from 'svelte'
   import Checkbox from './lib/ui/Checkbox.svelte'
@@ -69,6 +71,14 @@
   let radioGroup = $state('medium')
   let progressValue = $state(65)
   let sliderValue = $state(40)
+  let collapsibleOpen = $state(false)
+  let tabValue = $state('overview')
+
+  const demoTabs = [
+    { value: 'overview', label: 'Overview' },
+    { value: 'activity', label: 'Activity' },
+    { value: 'settings', label: 'Settings', disabled: true },
+  ]
 
   const variants: Variant[] = ['primary', 'secondary', 'success', 'danger', 'warn', 'info']
   const placements: Placement[] = ['bottom', 'top', 'left', 'right', 'bottom-start', 'bottom-end']
@@ -721,6 +731,36 @@
   </section>
 
   <section>
+    <h2>Collapsible</h2>
+    <div class="collapsible-demo">
+      <Collapsible
+        bind:open={collapsibleOpen}
+        title="Advanced settings"
+        description="Configure optional behavior for this workspace."
+      >
+        <p>Collapsible content can include any markup, form controls, or actions.</p>
+      </Collapsible>
+    </div>
+    <p class="muted">State: {collapsibleOpen ? 'open' : 'closed'}</p>
+  </section>
+
+  <section>
+    <h2>Tabs</h2>
+    <div class="tabs-demo">
+      <Tabs label="Account settings" items={demoTabs} bind:value={tabValue}>
+        {#snippet children(tab)}
+          {#if tab.value === 'overview'}
+            <p>View account summaries and recent updates.</p>
+          {:else if tab.value === 'activity'}
+            <p>Review recent activity across your workspace.</p>
+          {/if}
+        {/snippet}
+      </Tabs>
+    </div>
+    <p class="muted">Selected tab: {tabValue}</p>
+  </section>
+
+  <section>
     <h2>Drawer</h2>
     <div class="row">
       {#each ['left', 'right', 'top', 'bottom'] as side (side)}
@@ -918,6 +958,11 @@
 
   .date-picker-demo {
     max-width: 280px;
+  }
+
+  .collapsible-demo,
+  .tabs-demo {
+    max-width: 560px;
   }
 
   .box {
