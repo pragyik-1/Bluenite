@@ -1,0 +1,76 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.progress-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.progress-label {
+  color: var(--primary-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.progress-value {
+  color: var(--secondary-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--progress-h, 10px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  corner-shape: squircle;
+  background-color: var(--input);
+}
+
+.progress-indicator {
+  width: var(--progress-value, 0%);
+  height: 100%;
+  border-radius: inherit;
+  corner-shape: squircle;
+  background-color: var(--progress-color, var(--primary));
+  transition: width 0.2s ease;
+}
+
+.progress.indeterminate .progress-indicator {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 40%;
+  animation: progress-indeterminate 1.4s linear infinite;
+}
+
+@keyframes progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-indicator {
+    transition: none;
+  }
+
+  .progress.indeterminate .progress-indicator {
+    left: 30%;
+    animation: none;
+    transform: none;
+  }
+}

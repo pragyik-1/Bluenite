@@ -23,6 +23,8 @@
     Calendar,
     DatePicker,
     Popover,
+    ProgressBar,
+    Slider,
   } from './lib'
   import { onMount } from 'svelte'
   import Checkbox from './lib/ui/Checkbox.svelte'
@@ -59,6 +61,8 @@
   let textareaValue = $state('')
   let switchValue = $state(false)
   let radioGroup = $state('medium')
+  let progressValue = $state(65)
+  let sliderValue = $state(40)
 
   const variants: Variant[] = ['primary', 'secondary', 'success', 'danger', 'warn', 'info']
   const placements: Placement[] = ['bottom', 'top', 'left', 'right', 'bottom-start', 'bottom-end']
@@ -585,6 +589,25 @@
   </section>
 
   <section>
+    <h2>Progress &amp; Slider</h2>
+    <div class="control-demo">
+      <ProgressBar value={progressValue} label="Upload progress" showValue />
+      <ProgressBar label="Loading" />
+      <Slider bind:value={sliderValue} label="Volume" showValue />
+      <Slider
+        value={2}
+        min={0}
+        max={4}
+        step={0.5}
+        label="Step slider"
+        showValue
+        color="secondary"
+        size="sm"
+      />
+    </div>
+  </section>
+
+  <section>
     <h2>Drawer</h2>
     <div class="row">
       {#each ['left', 'right', 'top', 'bottom'] as side (side)}
@@ -722,6 +745,13 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
+  }
+
+  .control-demo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 320px;
   }
 
   .dropdown-item {
