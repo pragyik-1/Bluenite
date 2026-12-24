@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { Placement } from '@floating-ui/dom'
+  import type { Placement, ReferenceElement } from '@floating-ui/dom'
   import { floatingAnchor } from '../utils.svelte'
   import { cn } from '../cn'
   import type { BlueniteProps, FloatingOptions } from '../types'
@@ -11,7 +11,7 @@
   export type DropdownProps = HTMLAttributes<HTMLDivElement> &
     BlueniteProps & {
       open?: boolean
-      anchor: HTMLElement | null
+      anchor: ReferenceElement | null
       ref?: HTMLElement | null
       children?: Snippet
       placement?: Placement
@@ -47,7 +47,7 @@
     const handlePointerDown = (event: PointerEvent) => {
       const path = event.composedPath()
       const clickedInsideDropdown = ref && path.includes(ref)
-      const clickedInsideAnchor = anchor && path.includes(anchor)
+      const clickedInsideAnchor = anchor instanceof Node && path.includes(anchor)
       if (!clickedInsideDropdown && !clickedInsideAnchor) {
         close()
       }

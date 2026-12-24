@@ -8,6 +8,7 @@ import {
   autoUpdate,
   size,
   type Placement,
+  type ReferenceElement,
 } from '@floating-ui/dom'
 import type { FloatingOptions } from './types'
 
@@ -144,7 +145,7 @@ export function clickOutside(node: HTMLElement, handler: (e?: Event) => void): A
 }
 
 export type AnchorOptions = FloatingOptions & {
-  anchorElement: HTMLElement | null
+  anchorElement: ReferenceElement | null
   placement?: Placement
   matchAnchorWidth?: boolean
 }

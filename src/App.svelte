@@ -25,6 +25,7 @@
     initTheme,
     Col,
     Collapsible,
+    ContextMenu,
     Drawer,
     Sidebar,
     Calendar,
@@ -422,6 +423,40 @@
         >Sign out</DropdownMenuItem
       >
     </DropdownMenu>
+  </section>
+
+  <section>
+    <h2>ContextMenu</h2>
+    <div class="row">
+      <ContextMenu label="Document actions">
+        {#snippet trigger()}
+          <Button variant="outline">Right-click or press Shift+F10</Button>
+        {/snippet}
+        <DropdownMenuItem
+          onclick={() =>
+            toast.show({
+              message: 'Copied',
+              description: 'Copied to clipboard.',
+              variant: 'success',
+            })}
+        >
+          Copy
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          onclick={() =>
+            toast.show({ message: 'Duplicated', description: 'Created a copy.', variant: 'info' })}
+        >
+          Duplicate
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          destructive
+          onclick={() =>
+            toast.show({ message: 'Deleted', description: 'Item removed.', variant: 'danger' })}
+        >
+          Delete
+        </DropdownMenuItem>
+      </ContextMenu>
+    </div>
   </section>
 
   <section>
