@@ -7,7 +7,7 @@ A dark-mode-first UI component library for [Svelte 5](https://svelte.dev), built
 ## Features
 
 - **Svelte 5 runes**: Every component uses the modern `$props()`, `$state`, `$derived`, `$effect`, and `$bindable` API.
-- **Theming**: CSS custom properties with explicit light/dark switching and `localStorage` persistence via `initTheme()`.
+- **Theming**: Built-in color themes plus light/dark mode, CSS custom properties, and `localStorage` persistence via `initTheme()`.
 - **TypeScript**: First-class types and exported prop types for every component.
 - **Snippets**: Content is passed via [snippets](https://svelte.dev/docs/svelte/snippets).
 - **Floating UI**: Dropdowns are positioned with `@floating-ui/dom`.
@@ -147,7 +147,149 @@ API: `toast.show({ message, description, variant, duration })` returns an id; `t
 
 ## Theming
 
-All colors and radii are exposed as CSS custom properties on `:root`. Override any of them to customize the look:
+Bluenite separates **mode** (`light` / `dark`) from **color theme** (the palette). Both are controlled independently and persisted to `localStorage`.
+
+### Mode
+
+Use `theme`, `setTheme()`, or `toggleTheme()` to switch between light and dark. The active mode is applied as the `light` or `dark` class on `<html>`.
+
+### Built-in color themes
+
+`colorThemes` lists the built-in palettes. Each palette includes dedicated dark and light variants:
+
+| Name            | Description                                                   |
+| --------------- | ------------------------------------------------------------- |
+| `default`       | Bluenite's original indigo and violet palette                 |
+| `monochrome`    | Neutral grayscale palette                                     |
+| `professional`  | Cool slate surfaces with blue and teal accents                |
+| `warm`          | Warm earth tones with terracotta and amber accents            |
+| `forest`        | Deep green surfaces with emerald and teal accents             |
+| `high-contrast` | Maximum-contrast palette for accessibility-focused interfaces |
+
+```svelte
+<script>
+  import { onMount } from 'svelte'
+  import {
+    Button,
+    colorTheme,
+    colorThemes,
+    initTheme,
+    setColorTheme,
+    theme,
+    toggleTheme,
+  } from '@hermitk/bluenite'
+  import '@hermitk/bluenite/styles'
+
+  onMount(() => initTheme())
+</script>
+
+<Button color="primary" onclick={toggleTheme}>
+  {theme.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+</Button>
+
+{#each colorThemes as name (name)}
+  <Button
+    size="sm"
+    variant={colorTheme.value === name ? 'fill' : 'outline'}
+    onclick={() => setColorTheme(name)}
+  >
+    {name}
+  </Button>
+{/each}
+```
+
+- `colorTheme` is reactive state with the current name at `colorTheme.value`.
+- `setColorTheme(name)` / `applyColorTheme(name)` apply a palette immediately and persist it to `localStorage` (`bluenite-color-theme`).
+- `initTheme()` restores both the saved mode (`bluenite-theme`) and saved color theme.
+- Mode and color theme are independent: changing one never resets the other.
+
+### Creating custom themes
+
+A color theme is identified by a name containing lowercase letters, numbers, and single hyphens (for example `ocean`, `brand-2`, or `night-blue`), up to 64 characters. Apply it with `setColorTheme('ocean')` or `applyColorTheme('ocean')`. Invalid names throw a `TypeError`; an invalid saved value falls back to `default`.
+
+Import the library styles before your custom stylesheet, then define the palette twice — once for dark mode and once for light mode:
+
+```css
+/* Dark mode (when <html> does not have the .light class) */
+html[data-color-theme='ocean'] {
+  --bg: rgb(8, 18, 28);
+  --surface: rgb(14, 30, 44);
+  --surface-hover: rgb(22, 44, 62);
+  --border: rgb(42, 72, 96);
+  --input: rgb(16, 34, 50);
+  --input-focus: rgb(26, 50, 70);
+
+  --text: rgb(238, 247, 252);
+  --primary-text: rgb(238, 247, 252);
+  --secondary-text: rgb(177, 203, 216);
+  --muted-text: rgb(130, 160, 176);
+
+  --primary: rgb(56, 189, 248);
+  --primary-hover: rgb(14, 165, 233);
+  --on-primary: rgb(4, 22, 34);
+  --secondary: rgb(45, 212, 191);
+  --secondary-hover: rgb(20, 184, 166);
+  --on-secondary: rgb(4, 27, 24);
+
+  --danger: rgb(248, 113, 113);
+  --danger-hover: rgb(239, 68, 68);
+  --on-danger: rgb(45, 5, 5);
+  --success: rgb(74, 222, 128);
+  --success-hover: rgb(34, 197, 94);
+  --on-success: rgb(5, 35, 16);
+  --warn: rgb(251, 191, 36);
+  --warn-hover: rgb(245, 158, 11);
+  --on-warn: rgb(40, 24, 0);
+  --info: rgb(103, 232, 249);
+  --info-hover: rgb(34, 211, 238);
+  --on-info: rgb(4, 34, 42);
+
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(52, 84, 108);
+}
+
+/* Light mode */
+html.light[data-color-theme='ocean'] {
+  --bg: rgb(240, 247, 252);
+  --surface: rgb(255, 255, 255);
+  --surface-hover: rgb(232, 242, 249);
+  --border: rgb(188, 211, 226);
+  --input: rgb(248, 252, 255);
+  --input-focus: rgb(232, 243, 250);
+
+  --text: rgb(8, 28, 42);
+  --primary-text: rgb(8, 28, 42);
+  --secondary-text: rgb(62, 88, 104);
+  --muted-text: rgb(82, 102, 116);
+
+  --primary: rgb(3, 105, 161);
+  --primary-hover: rgb(2, 84, 130);
+  --on-primary: rgb(255, 255, 255);
+  --secondary: rgb(15, 118, 110);
+  --secondary-hover: rgb(17, 94, 89);
+  --on-secondary: rgb(255, 255, 255);
+
+  --danger: rgb(185, 28, 28);
+  --danger-hover: rgb(153, 27, 27);
+  --on-danger: rgb(255, 255, 255);
+  --success: rgb(21, 128, 61);
+  --success-hover: rgb(22, 101, 52);
+  --on-success: rgb(255, 255, 255);
+  --warn: rgb(161, 98, 7);
+  --warn-hover: rgb(133, 77, 14);
+  --on-warn: rgb(255, 255, 255);
+  --info: rgb(14, 116, 144);
+  --info-hover: rgb(21, 94, 117);
+  --on-info: rgb(255, 255, 255);
+
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(148, 176, 194);
+}
+```
+
+Define the full palette in both mode blocks so light mode does not inherit dark overrides; any token omitted everywhere falls back to Bluenite's base values. For a complete palette, define surfaces (`--bg`, `--surface`, `--surface-hover`, `--border`, `--input`, `--input-focus`), text (`--text`, `--primary-text`, `--secondary-text`, `--muted-text`), accents and their hover states (`--primary`, `--secondary`, `--danger`, `--success`, `--warn`, `--info` plus `*-hover`), text/icon colors on accents (`--on-primary`, `--on-secondary`, `--on-danger`, `--on-success`, `--on-warn`, `--on-info`), and controls (`--control`, `--control-bg`). Keep text and `--on-*` colors readable against their backgrounds (WCAG AA: 4.5:1 for normal text, 3:1 for large text and UI controls).
+
+You can also override individual tokens globally for all themes:
 
 ```css
 :root {

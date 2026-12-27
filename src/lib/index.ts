@@ -44,7 +44,20 @@ export {
   type ToastPosition,
   type ToastVariant,
 } from './toast.svelte'
-export { theme, applyTheme, setTheme, toggleTheme, initTheme, type Theme } from './theme.svelte'
+export {
+  theme,
+  applyTheme,
+  setTheme,
+  toggleTheme,
+  colorTheme,
+  colorThemes,
+  applyColorTheme,
+  setColorTheme,
+  initTheme,
+  type Theme,
+  type ColorTheme,
+  type BuiltInColorTheme,
+} from './theme.svelte'
 export { cn, type ClassValue, type CnOptions } from './cn'
 export { clickOutside, dialogBehavior, floatingAnchor } from './utils.svelte'
 export type { DialogBehaviorOptions } from './utils.svelte'

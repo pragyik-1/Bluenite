@@ -61,6 +61,13 @@ html {
   --control: rgb(255, 255, 255);
   --control-bg: rgb(45, 50, 72);
 
+  --on-primary: var(--primary-text);
+  --on-secondary: var(--primary-text);
+  --on-danger: var(--primary-text);
+  --on-success: var(--primary-text);
+  --on-warn: var(--primary-text);
+  --on-info: var(--primary-text);
+
   --round-sm: 0.375rem;
   --round-md: 0.4375rem;
   --round-lg: 0.5625rem;
@@ -115,7 +122,7 @@ html.light {
   --text: rgb(22, 26, 38);
   --primary-text: rgb(22, 26, 38);
   --secondary-text: rgb(85, 95, 118);
-  --muted-text: rgb(118, 128, 150);
+  --muted-text: rgb(96, 105, 128);
 
   --primary: rgb(88, 91, 235);
   --primary-hover: rgb(72, 74, 218);
@@ -138,12 +145,390 @@ html.light {
   --control: rgb(255, 255, 255);
   --control-bg: rgb(200, 208, 225);
 
+  --on-primary: rgb(255, 255, 255);
+  --on-secondary: rgb(255, 255, 255);  
+  --on-danger: rgb(22, 26, 38);       
+  --on-warn: rgb(22, 26, 38);           
+  --on-success: rgb(22, 26, 38);        
+  --on-info: rgb(22, 26, 38);          
+
   --shadow-popover: 0 4px 6px -2px rgb(15 23 42 / 0.08), 0 12px 24px -6px rgb(15 23 42 / 0.12);
 
   --shadow-toast: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 20px -4px rgb(15 23 42 / 0.12);
 
   --overlay: rgb(15 23 42 / 0.35);
 }
+
+/* Color themes. Each theme overrides the base palette for dark and light modes. */
+
+html[data-color-theme='monochrome'] {
+  --bg: rgb(9, 9, 9);
+  --surface: rgb(18, 18, 18);
+  --surface-hover: rgb(27, 27, 27);
+  --border: rgb(46, 46, 46);
+  --input: rgb(23, 23, 23);
+  --input-focus: rgb(35, 35, 35);
+  --text: rgb(247, 247, 247);
+  --primary-text: rgb(247, 247, 247);
+  --secondary-text: rgb(180, 180, 180);
+  --muted-text: rgb(126, 126, 126);
+
+  --primary: rgb(255, 255, 255);
+  --primary-hover: rgb(228, 228, 228);
+  --on-primary: rgb(9, 9, 9);
+
+  --secondary: rgb(48, 48, 48);
+  --secondary-hover: rgb(64, 64, 64);
+  --on-secondary: rgb(247, 247, 247);
+
+  --danger: rgb(220, 220, 220);
+  --danger-hover: rgb(198, 198, 198);
+  --on-danger: rgb(9, 9, 9);
+
+  --warn: rgb(194, 194, 194);
+  --warn-hover: rgb(172, 172, 172);
+  --on-warn: rgb(9, 9, 9);
+
+  --success: rgb(168, 168, 168);
+  --success-hover: rgb(148, 148, 148);
+  --on-success: rgb(9, 9, 9);
+
+  --info: rgb(146, 146, 146);
+  --info-hover: rgb(128, 128, 128);
+  --on-info: rgb(9, 9, 9);
+
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(58, 58, 58);
+}
+
+html.light[data-color-theme='monochrome'] {
+  --bg: rgb(250, 250, 250);
+  --surface: rgb(255, 255, 255);
+  --surface-hover: rgb(243, 243, 243);
+  --border: rgb(212, 212, 212);
+  --input: rgb(248, 248, 248);
+  --input-focus: rgb(238, 238, 238);
+  --text: rgb(14, 14, 14);
+  --primary-text: rgb(14, 14, 14);
+  --secondary-text: rgb(84, 84, 84);
+  --muted-text: rgb(100, 100, 100); 
+
+  --primary: rgb(0, 0, 0);
+  --primary-hover: rgb(40, 40, 40);
+  --on-primary: rgb(255, 255, 255);
+
+  --secondary: rgb(232, 232, 232);
+  --secondary-hover: rgb(216, 216, 216);
+  --on-secondary: rgb(14, 14, 14);
+
+  --danger: rgb(50, 50, 50);
+  --danger-hover: rgb(32, 32, 32);
+  --on-danger: rgb(255, 255, 255);
+
+  --warn: rgb(76, 76, 76);
+  --warn-hover: rgb(58, 58, 58);
+  --on-warn: rgb(255, 255, 255);
+
+  --success: rgb(97, 97, 97);
+  --success-hover: rgb(79, 79, 79);
+  --on-success: rgb(255, 255, 255);
+
+  --info: rgb(112, 112, 112); 
+  --info-hover: rgb(96, 96, 96);
+  --on-info: rgb(255, 255, 255);
+
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(190, 190, 190);
+}
+
+
+html[data-color-theme='professional'] {
+  --bg: rgb(13, 18, 30);
+  --surface: rgb(20, 27, 43);
+  --surface-hover: rgb(28, 37, 56);
+  --border: rgb(43, 56, 79);
+
+  --input: rgb(16, 22, 36);
+  --input-focus: rgb(26, 35, 54);
+
+  --text: rgb(230, 237, 247);
+  --primary-text: rgb(230, 237, 247);
+  --secondary-text: rgb(153, 168, 189);
+  --muted-text: rgb(120, 137, 162);
+
+  /* Corporate blue, white text passes AA. */
+  --primary: rgb(37, 99, 235);
+  --primary-hover: rgb(29, 78, 216);
+  --on-primary: rgb(255, 255, 255);
+
+  /* Neutral supporting actions. */
+  --secondary: rgb(51, 65, 85);
+  --secondary-hover: rgb(71, 85, 105);
+  --on-secondary: rgb(226, 232, 240);
+
+  /* Status ramp: soft, solid fills with dark ink text for maximum legibility. */
+  --danger: rgb(248, 113, 113);
+  --danger-hover: rgb(239, 68, 68);
+  --on-danger: rgb(36, 7, 7);
+
+  --success: rgb(86, 211, 134);
+  --success-hover: rgb(63, 185, 110);
+  --on-success: rgb(6, 36, 18);
+
+  --warn: rgb(240, 185, 80);
+  --warn-hover: rgb(220, 160, 50);
+  --on-warn: rgb(38, 26, 4);
+
+  --info: rgb(96, 175, 240);
+  --info-hover: rgb(66, 150, 225);
+  --on-info: rgb(6, 24, 48);
+
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(51, 65, 85);
+}
+
+html.light[data-color-theme='professional'] {
+  --bg: rgb(241, 245, 249);
+  --surface: rgb(255, 255, 255);
+  --surface-hover: rgb(238, 242, 247);
+  --border: rgb(203, 213, 225);
+
+  --input: rgb(248, 250, 252);
+  --input-focus: rgb(238, 244, 251);
+
+  --text: rgb(15, 23, 42);
+  --primary-text: rgb(15, 23, 42);
+  --secondary-text: rgb(71, 85, 105);
+  --muted-text: rgb(94, 108, 130);
+
+  /* Deeper blue on light so white text stays AA. */
+  --primary: rgb(29, 78, 216);
+  --primary-hover: rgb(30, 64, 175);
+  --on-primary: rgb(255, 255, 255);
+
+  --secondary: rgb(226, 232, 240);
+  --secondary-hover: rgb(203, 213, 225);
+  --on-secondary: rgb(15, 23, 42);
+
+  /* Status ramp: deep, desaturated fills with white text. */
+  --danger: rgb(185, 28, 28);
+  --danger-hover: rgb(153, 27, 27);
+  --on-danger: rgb(255, 255, 255);
+
+  --success: rgb(21, 128, 61);
+  --success-hover: rgb(22, 101, 52);
+  --on-success: rgb(255, 255, 255);
+
+  --warn: rgb(180, 83, 9);
+  --warn-hover: rgb(146, 64, 14);
+  --on-warn: rgb(255, 255, 255);
+
+  --info: rgb(3, 105, 161);
+  --info-hover: rgb(7, 89, 133);
+  --on-info: rgb(255, 255, 255);
+
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(203, 213, 225);
+}
+
+html[data-color-theme='warm'] {
+  --bg: rgb(23, 19, 16);
+  --surface: rgb(33, 27, 23);
+  --surface-hover: rgb(43, 35, 29);
+  --border: rgb(64, 52, 43);
+  --input: rgb(28, 22, 18);
+  --input-focus: rgb(42, 33, 27);
+  --text: rgb(247, 241, 234);
+  --primary-text: rgb(247, 241, 234);
+  --secondary-text: rgb(205, 190, 177);
+  --muted-text: rgb(163, 145, 130);
+  --primary: rgb(212, 113, 87);
+  --primary-hover: rgb(191, 92, 67);
+  --on-primary: rgb(16, 5, 2);
+  --secondary: rgb(217, 164, 65);
+  --secondary-hover: rgb(192, 143, 51);
+  --on-secondary: rgb(42, 28, 2);
+  --danger: rgb(242, 125, 125);
+  --danger-hover: rgb(227, 95, 95);
+  --on-danger: rgb(38, 6, 6);
+  --success: rgb(111, 193, 146);
+  --success-hover: rgb(85, 172, 124);
+  --on-success: rgb(4, 20, 11);
+  --warn: rgb(224, 166, 60);
+  --warn-hover: rgb(198, 143, 45);
+  --on-warn: rgb(38, 26, 4);
+  --info: rgb(109, 182, 209);
+  --info-hover: rgb(82, 160, 190);
+  --on-info: rgb(4, 21, 28);
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(74, 60, 50);
+}
+
+html.light[data-color-theme='warm'] {
+  --bg: rgb(251, 246, 240);
+  --surface: rgb(255, 253, 250);
+  --surface-hover: rgb(244, 235, 225);
+  --border: rgb(226, 212, 196);
+  --input: rgb(253, 249, 244);
+  --input-focus: rgb(245, 236, 226);
+  --text: rgb(43, 33, 25);
+  --primary-text: rgb(43, 33, 25);
+  --secondary-text: rgb(109, 90, 74);
+  --muted-text: rgb(130, 110, 94);
+  --primary: rgb(168, 74, 52);
+  --primary-hover: rgb(143, 61, 42);
+  --on-primary: rgb(255, 255, 255);
+  --secondary: rgb(138, 100, 21);
+  --secondary-hover: rgb(117, 84, 15);
+  --on-secondary: rgb(255, 255, 255);
+  --danger: rgb(178, 53, 47);
+  --danger-hover: rgb(152, 42, 37);
+  --on-danger: rgb(255, 255, 255);
+  --success: rgb(38, 112, 69);
+  --success-hover: rgb(30, 92, 56);
+  --on-success: rgb(255, 255, 255);
+  --warn: rgb(143, 84, 12);
+  --warn-hover: rgb(120, 69, 9);
+  --on-warn: rgb(255, 255, 255);
+  --info: rgb(42, 109, 143);
+  --info-hover: rgb(35, 90, 120);
+  --on-info: rgb(255, 255, 255);
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(216, 201, 184);
+}
+
+html[data-color-theme='forest'] {
+  --bg: rgb(11, 20, 16);
+  --surface: rgb(18, 32, 26);
+  --surface-hover: rgb(26, 45, 36);
+  --border: rgb(40, 64, 52);
+  --input: rgb(15, 26, 21);
+  --input-focus: rgb(24, 40, 31);
+  --text: rgb(238, 247, 241);
+  --primary-text: rgb(238, 247, 241);
+  --secondary-text: rgb(180, 203, 189);
+  --muted-text: rgb(145, 169, 154);
+  --primary: rgb(56, 159, 113);
+  --primary-hover: rgb(44, 138, 95);
+  --on-primary: rgb(0, 6, 3);
+  --secondary: rgb(62, 166, 184);
+  --secondary-hover: rgb(50, 143, 159);
+  --on-secondary: rgb(3, 22, 26);
+  --danger: rgb(240, 122, 122);
+  --danger-hover: rgb(220, 95, 95);
+  --on-danger: rgb(36, 6, 6);
+  --success: rgb(76, 176, 124);
+  --success-hover: rgb(63, 149, 103);
+  --on-success: rgb(4, 23, 13);
+  --warn: rgb(217, 168, 78);
+  --warn-hover: rgb(192, 145, 62);
+  --on-warn: rgb(38, 27, 4);
+  --info: rgb(86, 168, 201);
+  --info-hover: rgb(67, 143, 174);
+  --on-info: rgb(4, 22, 29);
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(49, 80, 68);
+}
+
+html.light[data-color-theme='forest'] {
+  --bg: rgb(242, 247, 243);
+  --surface: rgb(255, 255, 255);
+  --surface-hover: rgb(232, 241, 235);
+  --border: rgb(199, 218, 207);
+  --input: rgb(247, 251, 248);
+  --input-focus: rgb(236, 245, 239);
+  --text: rgb(16, 35, 26);
+  --primary-text: rgb(16, 35, 26);
+  --secondary-text: rgb(69, 99, 87);
+  --muted-text: rgb(82, 109, 97);
+  --primary: rgb(21, 122, 77);
+  --primary-hover: rgb(16, 99, 63);
+  --on-primary: rgb(255, 255, 255);
+  --secondary: rgb(19, 111, 127);
+  --secondary-hover: rgb(15, 91, 104);
+  --on-secondary: rgb(255, 255, 255);
+  --danger: rgb(178, 58, 58);
+  --danger-hover: rgb(150, 47, 47);
+  --on-danger: rgb(255, 255, 255);
+  --success: rgb(31, 122, 78);
+  --success-hover: rgb(25, 99, 63);
+  --on-success: rgb(255, 255, 255);
+  --warn: rgb(138, 100, 16);
+  --warn-hover: rgb(112, 81, 12);
+  --on-warn: rgb(255, 255, 255);
+  --info: rgb(20, 109, 138);
+  --info-hover: rgb(15, 89, 112);
+  --on-info: rgb(255, 255, 255);
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(185, 208, 194);
+}
+
+html[data-color-theme='high-contrast'] {
+  --bg: rgb(0, 0, 0);
+  --surface: rgb(13, 13, 13);
+  --surface-hover: rgb(31, 31, 31);
+  --border: rgb(255, 255, 255);
+  --input: rgb(0, 0, 0);
+  --input-focus: rgb(31, 31, 31);
+  --text: rgb(255, 255, 255);
+  --primary-text: rgb(255, 255, 255);
+  --secondary-text: rgb(242, 242, 242);
+  --muted-text: rgb(217, 217, 217);
+  --primary: rgb(47, 125, 246);
+  --primary-hover: rgb(74, 145, 255);
+  --on-primary: rgb(0, 17, 40);
+  --secondary: rgb(126, 232, 250);
+  --secondary-hover: rgb(165, 240, 252);
+  --on-secondary: rgb(0, 20, 23);
+  --danger: rgb(255, 138, 138);
+  --danger-hover: rgb(255, 173, 173);
+  --on-danger: rgb(37, 0, 0);
+  --success: rgb(110, 231, 160);
+  --success-hover: rgb(148, 240, 186);
+  --on-success: rgb(0, 26, 12);
+  --warn: rgb(255, 214, 10);
+  --warn-hover: rgb(255, 224, 102);
+  --on-warn: rgb(26, 18, 0);
+  --info: rgb(130, 212, 255);
+  --info-hover: rgb(169, 226, 255);
+  --on-info: rgb(0, 22, 34);
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(77, 77, 77);
+}
+
+html.light[data-color-theme='high-contrast'] {
+  --bg: rgb(255, 255, 255);
+  --surface: rgb(255, 255, 255);
+  --surface-hover: rgb(240, 240, 240);
+  --border: rgb(0, 0, 0);
+  --input: rgb(255, 255, 255);
+  --input-focus: rgb(245, 245, 245);
+  --text: rgb(0, 0, 0);
+  --primary-text: rgb(0, 0, 0);
+  --secondary-text: rgb(31, 31, 31);
+  --muted-text: rgb(61, 61, 61);
+  --primary: rgb(11, 79, 214);
+  --primary-hover: rgb(8, 62, 168);
+  --on-primary: rgb(255, 255, 255);
+  --secondary: rgb(0, 107, 122);
+  --secondary-hover: rgb(0, 79, 90);
+  --on-secondary: rgb(255, 255, 255);
+  --danger: rgb(165, 0, 32);
+  --danger-hover: rgb(125, 0, 24);
+  --on-danger: rgb(255, 255, 255);
+  --success: rgb(0, 107, 60);
+  --success-hover: rgb(0, 79, 44);
+  --on-success: rgb(255, 255, 255);
+  --warn: rgb(138, 75, 0);
+  --warn-hover: rgb(107, 58, 0);
+  --on-warn: rgb(255, 255, 255);
+  --info: rgb(0, 90, 140);
+  --info-hover: rgb(0, 69, 105);
+  --on-info: rgb(255, 255, 255);
+  --control: rgb(255, 255, 255);
+  --control-bg: rgb(118, 118, 118);
+}
+
 
 body {
   background-color: var(--bg);
