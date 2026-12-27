@@ -24,8 +24,6 @@
     theme,
     initTheme,
     Col,
-    Collapsible,
-    ContextMenu,
     Drawer,
     Sidebar,
     Calendar,
@@ -33,7 +31,7 @@
     Popover,
     ProgressBar,
     Slider,
-    Tabs,
+    setColorTheme,
   } from './lib'
   import { onMount } from 'svelte'
   import Checkbox from './lib/ui/Checkbox.svelte'
@@ -72,14 +70,6 @@
   let radioGroup = $state('medium')
   let progressValue = $state(65)
   let sliderValue = $state(40)
-  let collapsibleOpen = $state(false)
-  let tabValue = $state('overview')
-
-  const demoTabs = [
-    { value: 'overview', label: 'Overview' },
-    { value: 'activity', label: 'Activity' },
-    { value: 'settings', label: 'Settings', disabled: true },
-  ]
 
   const variants: Variant[] = ['primary', 'secondary', 'success', 'danger', 'warn', 'info']
   const placements: Placement[] = ['bottom', 'top', 'left', 'right', 'bottom-start', 'bottom-end']
@@ -94,6 +84,7 @@
 
   onMount(() => {
     initTheme()
+    setColorTheme('default')
   })
 
   function handleThemeToggle() {
@@ -426,40 +417,6 @@
   </section>
 
   <section>
-    <h2>ContextMenu</h2>
-    <div class="row">
-      <ContextMenu label="Document actions">
-        {#snippet trigger()}
-          <Button variant="outline">Right-click or press Shift+F10</Button>
-        {/snippet}
-        <DropdownMenuItem
-          onclick={() =>
-            toast.show({
-              message: 'Copied',
-              description: 'Copied to clipboard.',
-              variant: 'success',
-            })}
-        >
-          Copy
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          onclick={() =>
-            toast.show({ message: 'Duplicated', description: 'Created a copy.', variant: 'info' })}
-        >
-          Duplicate
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          destructive
-          onclick={() =>
-            toast.show({ message: 'Deleted', description: 'Item removed.', variant: 'danger' })}
-        >
-          Delete
-        </DropdownMenuItem>
-      </ContextMenu>
-    </div>
-  </section>
-
-  <section>
     <h2>Badge</h2>
     <div class="row row-center">
       <Badge>Default</Badge>
@@ -527,31 +484,31 @@
       >
         <FormSection title="Personal details" description="Used across your account.">
           <FormRow>
-            <FormField label="First name" htmlFor="demo-first-name" required>
+            <FormField label="First name" for="demo-first-name" required>
               <Input id="demo-first-name" placeholder="Jane" />
             </FormField>
-            <FormField label="Last name" htmlFor="demo-last-name" required>
+            <FormField label="Last name" for="demo-last-name" required>
               <Input id="demo-last-name" placeholder="Doe" />
             </FormField>
           </FormRow>
 
           <FormField
             label="Email"
-            htmlFor="demo-email"
+            for="demo-email"
             required
             helperText="We'll only use this for account notifications."
           >
             <Input id="demo-email" type="email" placeholder="jane@example.com" />
           </FormField>
 
-          <FormField label="Bio" htmlFor="demo-bio" optional>
+          <FormField label="Bio" for="demo-bio" optional>
             <Textarea id="demo-bio" placeholder="Tell us a little about yourself." />
           </FormField>
         </FormSection>
 
         <FormSection title="Preferences">
           <FormRow columns={2}>
-            <FormField label="Country" htmlFor="demo-country">
+            <FormField label="Country" for="demo-country">
               <Select
                 id="demo-country"
                 options={[
@@ -563,7 +520,7 @@
             </FormField>
             <FormField
               label="Username"
-              htmlFor="demo-username"
+              for="demo-username"
               error="That username is already taken."
             >
               <Input id="demo-username" placeholder="janedoe" aria-invalid="true" />
@@ -766,36 +723,6 @@
   </section>
 
   <section>
-    <h2>Collapsible</h2>
-    <div class="collapsible-demo">
-      <Collapsible
-        bind:open={collapsibleOpen}
-        title="Advanced settings"
-        description="Configure optional behavior for this workspace."
-      >
-        <p>Collapsible content can include any markup, form controls, or actions.</p>
-      </Collapsible>
-    </div>
-    <p class="muted">State: {collapsibleOpen ? 'open' : 'closed'}</p>
-  </section>
-
-  <section>
-    <h2>Tabs</h2>
-    <div class="tabs-demo">
-      <Tabs label="Account settings" items={demoTabs} bind:value={tabValue}>
-        {#snippet children(tab)}
-          {#if tab.value === 'overview'}
-            <p>View account summaries and recent updates.</p>
-          {:else if tab.value === 'activity'}
-            <p>Review recent activity across your workspace.</p>
-          {/if}
-        {/snippet}
-      </Tabs>
-    </div>
-    <p class="muted">Selected tab: {tabValue}</p>
-  </section>
-
-  <section>
     <h2>Drawer</h2>
     <div class="row">
       {#each ['left', 'right', 'top', 'bottom'] as side (side)}
@@ -993,11 +920,6 @@
 
   .date-picker-demo {
     max-width: 280px;
-  }
-
-  .collapsible-demo,
-  .tabs-demo {
-    max-width: 560px;
   }
 
   .box {
