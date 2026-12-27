@@ -62,6 +62,7 @@
 
 .switch-input:checked~.switch-track .switch-thumb {
   transform: translate(calc(var(--track-w) - var(--thumb-s) - var(--padding-w)), -50%);
+  background-color: var(--on-primary);
 }
 
 .switch-input:focus-visible~.switch-track {

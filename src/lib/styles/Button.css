@@ -63,12 +63,6 @@
   filter: brightness(0.92);
 }
 
-/* warn has a light background; near-white text on it fails contrast.
-   Use a dark, on-color text for warn fill buttons only. */
-.button.fill.warn {
-  --btn-text: rgb(28, 20, 0);
-}
-
 /* ---------- Outline ---------- */
 
 .button.outline {

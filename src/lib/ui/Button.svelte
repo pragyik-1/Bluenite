@@ -34,13 +34,20 @@
   let className = $derived(
     cn(_class, 'button', variant, size, color, { override: overrideClasses }),
   )
+  let buttonTextColor = $derived(
+    variant === 'ghost'
+      ? 'var(--btn-color)'
+      : variant === 'outline'
+        ? 'var(--primary-text)'
+        : `var(--on-${color})`,
+  )
 </script>
 
 <button
   style="
     --btn-color: var(--{color});
     --btn-hover: var(--{color}-hover);
-    --btn-text: {variant === 'ghost' ? 'var(--btn-color)' : 'var(--primary-text)'};
+    --btn-text: {buttonTextColor};
   "
   class={className}
   bind:this={ref}

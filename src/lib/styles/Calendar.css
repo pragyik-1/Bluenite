@@ -104,7 +104,7 @@
 
 .calendar-day.is-selected {
   background-color: var(--primary);
-  color: var(--control);
+  color: var(--on-primary);
   font-weight: 600;
 }
 
